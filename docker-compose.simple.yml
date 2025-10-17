@@ -1,0 +1,33 @@
+services:
+  ethereum-node:
+    image: trufflesuite/ganache:latest
+    ports:
+      - "8545:8545"
+    command: >
+      --deterministic
+      --accounts 10
+      --networkId 1337
+      --chainId 1337
+      --mnemonic "test test test test test test test test test test test junk"
+    networks:
+      - skillcoin-network
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: skillcoin
+      POSTGRES_USER: skillcoin
+      POSTGRES_PASSWORD: skillcoin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - skillcoin-network
+
+networks:
+  skillcoin-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
